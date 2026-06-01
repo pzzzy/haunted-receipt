@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haunted Receipt Admin</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="admin-shell">
+    <section class="stage admin-stage">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Community Haunted House</p>
+          <h1>Checkpoint</h1>
+        </div>
+        <div class="status">
+          <a class="button ghost" href="/live">Live View</a>
+          <a class="button ghost" href="/staff">Staff Scan</a>
+          <span id="healthDot" class="dot"></span>
+          <span id="healthText">Starting</span>
+        </div>
+      </header>
+
+      <div class="admin-grid">
+        <section class="admin-card inline-card">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Manual Print</p>
+              <h2>Scan or enter receipt</h2>
+            </div>
+          </div>
+          <form id="checkpointForm" class="checkpoint-form">
+            <input id="ticketCode" autocomplete="off" placeholder="HH-1512214-ABCD" required>
+            <button class="button primary" type="submit">Pull Up</button>
+          </form>
+          <p id="checkpointMessage" class="muted-line">Scan the linear barcode at the top of the receipt.</p>
+        </section>
+
+        <section class="admin-card inline-card">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Tonight</p>
+              <h2>Stats</h2>
+            </div>
+            <button id="refreshAdmin" class="button secondary" type="button">Refresh</button>
+          </div>
+          <div id="stats" class="stats"></div>
+        </section>
+      </div>
+
+      <section id="patronDetail" class="detail-panel hidden"></section>
+
+      <div class="admin-actions">
+        <a class="button secondary" href="/api/export.csv">Export CSV</a>
+      </div>
+
+      <div class="table-wrap admin-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Source</th>
+              <th>Name</th>
+              <th>Age</th>
+              <th>Email</th>
+              <th>Zip</th>
+              <th>Scare</th>
+              <th>Inside</th>
+              <th>Hunt</th>
+              <th>AI</th>
+              <th>Print</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="intakeRows"></tbody>
+        </table>
+      </div>
+      <pre id="logs" class="logs"></pre>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/admin.js"></script>
+</body>
+</html>

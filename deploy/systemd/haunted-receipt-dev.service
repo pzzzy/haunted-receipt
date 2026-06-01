@@ -1,0 +1,18 @@
+[Unit]
+Description=Haunted Receipt development server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=haunted-receipt
+WorkingDirectory=/opt/haunted-receipt
+EnvironmentFile=/opt/haunted-receipt/.env
+Environment=HAUNTED_PORT=8088
+Environment=HAUNTED_DRY_RUN_PRINT=true
+ExecStart=/opt/haunted-receipt/.venv/bin/uvicorn app:app --host 0.0.0.0 --port 8088
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

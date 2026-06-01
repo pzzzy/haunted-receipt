@@ -1,0 +1,21 @@
+[Unit]
+Description=Haunted Receipt HTTPS server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=haunted-receipt
+WorkingDirectory=/opt/haunted-receipt
+EnvironmentFile=/opt/haunted-receipt/.env
+Environment=HAUNTED_PORT=8443
+Environment=HAUNTED_DRY_RUN_PRINT=false
+Environment=HAUNTED_AUTO_PRINT=true
+Environment=HAUNTED_PUBLIC_BASE_URL=https://haunt.example.local:8443
+ExecStartPre=/opt/haunted-receipt/scripts/generate_local_tls.sh
+ExecStart=/opt/haunted-receipt/.venv/bin/uvicorn app:app --host 0.0.0.0 --port 8443 --ssl-keyfile /opt/haunted-receipt/certs/server.key --ssl-certfile /opt/haunted-receipt/certs/server.crt
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

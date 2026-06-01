@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haunted Proof</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="proof-shell">
+    <section class="stage proof-stage">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Scavenger Proof</p>
+          <h1 id="proofTitle">Loading</h1>
+        </div>
+        <div class="status">
+          <span id="proofDot" class="dot"></span>
+          <span id="proofStatus">Ready</span>
+        </div>
+      </header>
+      <div class="proof-body">
+        <p id="proofDescription" class="proof-description"></p>
+        <div class="camera-frame proof-camera">
+          <video id="proofCamera" autoplay playsinline muted></video>
+          <canvas id="proofSnapshot" width="1000" height="1000"></canvas>
+          <div class="fallback">
+            <strong id="proofCameraMessage">Tap Start Camera</strong>
+            <span id="proofCameraHint">Camera permission opens after a tap.</span>
+          </div>
+        </div>
+        <div class="camera-actions">
+          <button id="proofStart" class="button secondary" type="button">Start Camera</button>
+          <button id="proofCapture" class="button primary" type="button">Capture</button>
+          <label class="button secondary file-button">
+            Upload
+            <input id="proofUpload" type="file" accept="image/*" capture="environment">
+          </label>
+        </div>
+        <button id="proofSubmit" class="button primary submit" type="button">Submit Proof</button>
+        <div id="proofResult" class="proof-result hidden"></div>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/proof.js"></script>
+</body>
+</html>

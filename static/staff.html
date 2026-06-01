@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haunted Receipt Staff Scan</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="staff-shell">
+    <section class="stage staff-stage">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Community Haunted House</p>
+          <h1>Staff Scan</h1>
+        </div>
+        <div class="status">
+          <a class="button ghost" href="/admin">Admin</a>
+          <a class="button ghost" href="/live">Live</a>
+          <span id="healthText">Ready</span>
+        </div>
+      </header>
+
+      <section class="scan-panel">
+        <div class="scanner-box">
+          <video id="scannerVideo" autoplay playsinline muted></video>
+          <div class="scanner-reticle"></div>
+          <div id="scannerMessage" class="scanner-message">Tap Start Scanner</div>
+        </div>
+        <div class="camera-actions">
+          <button id="startScanner" class="button primary" type="button">Start Scanner</button>
+          <button id="stopScanner" class="button secondary" type="button">Stop</button>
+        </div>
+        <form id="scanForm" class="scan-form">
+          <label for="scanCode">Receipt Barcode</label>
+          <input id="scanCode" autocomplete="off" placeholder="Scan or type HH-1512214-ABCD" autofocus required>
+          <button class="button primary" type="submit">Open Patron</button>
+        </form>
+        <div id="scanResult" class="detail-panel hidden"></div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="https://unpkg.com/@zxing/browser@0.1.5"></script>
+  <script src="/static/staff.js"></script>
+</body>
+</html>

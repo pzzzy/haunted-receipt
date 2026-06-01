@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haunted House Live View</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="live-shell">
+    <header class="live-header">
+      <div>
+        <p class="eyebrow">Community Haunted House</p>
+        <h1>Live House View</h1>
+      </div>
+      <div class="status">
+        <a class="button ghost" href="/admin">Admin</a>
+        <a class="button ghost" href="/staff">Staff Scan</a>
+        <span id="liveClock">--</span>
+      </div>
+    </header>
+
+    <section id="liveCounts" class="live-counts"></section>
+    <section class="live-grid">
+      <div class="live-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Inside Now</p>
+            <h2>Active Patrons</h2>
+          </div>
+        </div>
+        <div id="activeList" class="patron-list"></div>
+      </div>
+      <div class="live-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Scavenger Hunt</p>
+            <h2>Leaderboard</h2>
+          </div>
+        </div>
+        <div id="leaderboard" class="leaderboard"></div>
+      </div>
+      <div class="live-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Prize Desk</p>
+            <h2>Ready</h2>
+          </div>
+        </div>
+        <div id="prizeQueue" class="leaderboard"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/live.js"></script>
+</body>
+</html>

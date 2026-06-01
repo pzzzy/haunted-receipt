@@ -1,0 +1,37 @@
+# Generated/private event data
+.env
+.env.*
+!.env.example
+data/
+logs/
+certs/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.pem
+*.key
+*.crt
+id_ed25519*
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node/tooling if used for assets/docs
+node_modules/
+dist/
+build/
+
+# OS/editor
+.DS_Store
+.idea/
+.vscode/
+*.swp

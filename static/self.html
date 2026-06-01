@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haunted Receipt Self Check-In</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="self-shell">
+    <section class="stage self-stage">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Community Haunted House</p>
+          <h1>Self Check-In</h1>
+        </div>
+        <div class="status">
+          <span id="healthDot" class="dot"></span>
+          <span id="healthText">Starting</span>
+        </div>
+      </header>
+
+      <section id="selfFormView" class="self-flow">
+        <div class="camera-panel">
+          <div class="camera-frame self-camera">
+            <video id="camera" autoplay playsinline muted></video>
+            <canvas id="snapshot" width="900" height="900"></canvas>
+            <div class="fallback">
+              <strong id="cameraMessage">Tap Start Camera</strong>
+              <span id="cameraHint">Camera permission opens after a tap.</span>
+            </div>
+          </div>
+          <div class="camera-actions">
+            <button id="startCamera" class="button secondary" type="button">Start Camera</button>
+            <button id="capturePhoto" class="button primary" type="button">Capture</button>
+            <label class="button secondary file-button">
+              Upload
+              <input id="photoUpload" type="file" accept="image/*" capture="user">
+            </label>
+          </div>
+        </div>
+
+        <form id="intakeForm" class="intake-form self-intake">
+          <div class="field wide">
+            <label for="name">Name</label>
+            <input id="name" autocomplete="name" required maxlength="120">
+          </div>
+          <div class="field">
+            <label for="age">Age</label>
+            <input id="age" type="number" inputmode="numeric" min="1" max="120" required>
+          </div>
+          <div class="field">
+            <label for="zip">Zip code</label>
+            <input id="zip" autocomplete="postal-code" required maxlength="16">
+          </div>
+          <div class="field wide">
+            <label for="email">Email</label>
+            <input id="email" type="email" autocomplete="email" required maxlength="254">
+          </div>
+          <div class="field wide">
+            <label for="costume">Favorite Halloween costume</label>
+            <input id="costume" required maxlength="120">
+          </div>
+          <div class="field wide">
+            <label for="scareLevel">Scare Level</label>
+            <select id="scareLevel" required>
+              <option value="NO SCARES">NO SCARES</option>
+              <option value="Light">Light</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+              <option value="INSANE">INSANE</option>
+            </select>
+          </div>
+          <label class="checkline wide">
+            <input id="marketing" type="checkbox" checked>
+            <span>Join the mailing list</span>
+          </label>
+          <button id="submitBtn" class="button primary submit wide" type="submit">Submit Check-In</button>
+        </form>
+      </section>
+
+      <section id="ticketView" class="ticket-view hidden">
+        <p class="eyebrow">Show this at entry</p>
+        <h2 id="ticketTitle">Receipt queued</h2>
+        <div id="ticketCode" class="ticket-code"></div>
+        <p id="ticketMessage" class="proof-description">Your haunted receipt is being prepared. A host will scan or enter this code and print it at the checkpoint.</p>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/self.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haunted Hunt Progress</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="proof-shell">
+    <section class="stage proof-stage">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Scavenger Hunt</p>
+          <h1 id="huntPatron">Loading</h1>
+        </div>
+        <div class="status">
+          <span id="huntDot" class="dot"></span>
+          <span id="huntStatus">Ready</span>
+        </div>
+      </header>
+      <div class="proof-body">
+        <div id="huntItems" class="hunt-items"></div>
+        <p id="selectedItem" class="proof-description"></p>
+        <div class="camera-frame proof-camera">
+          <video id="huntCamera" autoplay playsinline muted></video>
+          <canvas id="huntSnapshot" width="1000" height="1000"></canvas>
+          <div class="fallback">
+            <strong id="huntCameraMessage">Tap Start Camera</strong>
+            <span id="huntCameraHint">Camera permission opens after a tap.</span>
+          </div>
+        </div>
+        <div class="camera-actions">
+          <button id="huntStart" class="button secondary" type="button">Start Camera</button>
+          <button id="huntCapture" class="button primary" type="button">Capture</button>
+          <label class="button secondary file-button">
+            Upload
+            <input id="huntUpload" type="file" accept="image/*" capture="environment">
+          </label>
+        </div>
+        <button id="huntSubmit" class="button primary submit" type="button">Submit Proof</button>
+        <div id="huntResult" class="proof-result hidden"></div>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/hunt.js"></script>
+</body>
+</html>
